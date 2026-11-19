@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню кофейни</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .card { border: 1px solid #ddd; padding: 15px; margin: 12px 0; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        button { background: #6f4e37; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
+        .msg { background: #e6ffed; border: 1px solid #b7eb8f; padding: 10px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>Меню кофейни</h2>
+    <div>
+        <span>Привет, <b>{{.User.Username}}</b> ({{.User.Role}})</span> |
+        {{if eq .User.Role "admin"}}<a href="/admin">Админ-панель</a> |{{end}}
+        <a href="/logout">Выйти</a>
+    </div>
+</header>
+
+{{if .Message}}<div class="msg">{{.Message}}</div>{{end}}
+
+{{range .Products}}
+<div class="card">
+    <div>
+        <h3>{{.Name}} — {{.Price}} ₽</h3>
+        <p>{{.Description}}</p>
+    </div>
+    <form method="POST" action="/order">
+        <input type="hidden" name="product_id" value="{{.ID}}">
+        <button type="submit">Заказать</button>
+    </form>
+</div>
+{{else}}
+<p>В меню пока пусто. Зайдите под администратором и добавьте напитки.</p>
+{{end}}
+</body>
+</html>

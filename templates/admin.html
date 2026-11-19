@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — Кофейня</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        input, button { padding: 8px; margin: 4px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .del { background: #d9534f; color: white; border: none; cursor: pointer; }
+        .add { background: #5cb85c; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<h2>Управление меню | <a href="/menu">Назад в меню</a> | <a href="/logout">Выйти</a></h2>
+
+<h3>Добавить позицию</h3>
+<form method="POST" action="/admin/products/add">
+    <input type="text" name="name" placeholder="Название (например, Капучино)" required>
+    <input type="text" name="description" placeholder="Описание">
+    <input type="number" step="0.01" name="price" placeholder="Цена" required>
+    <button type="submit" class="add">Добавить</button>
+</form>
+
+<h3>Текущие позиции</h3>
+<table>
+    <tr><th>ID</th><th>Название</th><th>Описание</th><th>Цена</th><th>Действие</th></tr>
+    {{range .Products}}
+    <tr>
+        <td>{{.ID}}</td>
+        <td>{{.Name}}</td>
+        <td>{{.Description}}</td>
+        <td>{{.Price}} ₽</td>
+        <td>
+            <form method="POST" action="/admin/products/delete">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button type="submit" class="del">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {{end}}
+</table>
+</body>
+</html>
