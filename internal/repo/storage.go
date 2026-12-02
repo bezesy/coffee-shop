@@ -5,8 +5,6 @@ import (
 	"context"
 )
 
-// --- ПОЛЬЗОВАТЕЛИ ---
-
 func (r *Repo) CreateUser(ctx context.Context, u domain.User) error {
 	_, err := r.Db.ExecContext(ctx,
 		"INSERT INTO users (username, password, role) VALUES ($1, $2, $3)",
@@ -23,8 +21,6 @@ func (r *Repo) GetUserByUsername(ctx context.Context, username string) (domain.U
 	).Scan(&u.ID, &u.Username, &u.Password, &u.Role)
 	return u, err
 }
-
-// --- ТОВАРЫ (CRUD) ---
 
 func (r *Repo) GetProducts(ctx context.Context) ([]domain.Product, error) {
 	rows, err := r.Db.QueryContext(ctx, "SELECT id, name, description, price FROM products ORDER BY id")
@@ -56,8 +52,6 @@ func (r *Repo) DeleteProduct(ctx context.Context, id int) error {
 	_, err := r.Db.ExecContext(ctx, "DELETE FROM products WHERE id = $1", id)
 	return err
 }
-
-// --- ЗАКАЗЫ ---
 
 func (r *Repo) CreateOrder(ctx context.Context, userID, productID int) error {
 	_, err := r.Db.ExecContext(ctx,
