@@ -66,3 +66,20 @@ func (r *Repo) CreateOrder(ctx context.Context, userID, productID int) error {
 	)
 	return err
 }
+
+func (r *Repo) UpdateProduct(ctx context.Context, p domain.Product) error {
+	_, err := r.Db.ExecContext(ctx,
+		"UPDATE products SET name = $1, description = $2, price = $3 WHERE id = $4",
+		p.Name, p.Description, p.Price, p.ID,
+	)
+	return err
+}
+
+func (r *Repo) GetProductByID(ctx context.Context, id int) (domain.Product, error) {
+	var p domain.Product
+	err := r.Db.QueryRowContext(ctx,
+		"SELECT id, name, description, price FROM products WHERE id = $1",
+		id,
+	).Scan(&p.ID, &p.Name, &p.Description, &p.Price)
+	return p, err
+}
