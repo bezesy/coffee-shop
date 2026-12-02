@@ -148,9 +148,32 @@ func (h *Handler) AdminPage(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ошибка загрузки товаров", http.StatusInternalServerError)
 		return
 	}
+	orders, err := h.Repo.GetAllOrders(r.Context())
+	if err != nil {
+		http.Error(w, "Ошибка загрузки заказов", http.StatusInternalServerError)
+		return
+	}
 	_ = h.Tmpl.ExecuteTemplate(w, "admin.html", map[string]any{
 		"Products": products,
+		"Orders":   orders,
 	})
+}
+
+func (h *Handler) CompleteOrder(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Redirect(w, r, "/admin", http.StatusSeeOther)
+		return
+	}
+	id, err := strconv.Atoi(r.FormValue("id"))
+	if err != nil {
+		http.Error(w, "Некорректный ID заказа", http.StatusBadRequest)
+		return
+	}
+	if err := h.Repo.CompleteOrder(r.Context(), id); err != nil {
+		http.Error(w, "Ошибка обновления заказа", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin", http.StatusSeeOther)
 }
 
 func (h *Handler) AddProduct(w http.ResponseWriter, r *http.Request) {

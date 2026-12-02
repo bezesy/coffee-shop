@@ -20,3 +20,11 @@ type Order struct {
 	ProductID int    `json:"product_id"`
 	Status    string `json:"status"` // "pending", "completed"
 }
+
+type OrderView struct {
+	ID          int     `json:"id"`
+	Username    string  `json:"username"`
+	ProductName string  `json:"product_name"`
+	Price       float64 `json:"price"`
+	Status      string  `json:"status"`
+}

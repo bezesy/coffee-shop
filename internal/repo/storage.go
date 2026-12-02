@@ -83,3 +83,33 @@ func (r *Repo) GetProductByID(ctx context.Context, id int) (domain.Product, erro
 	).Scan(&p.ID, &p.Name, &p.Description, &p.Price)
 	return p, err
 }
+
+func (r *Repo) GetAllOrders(ctx context.Context) ([]domain.OrderView, error) {
+	query := `
+		SELECT o.id, u.username, p.name, p.price, o.status
+		FROM orders o
+		JOIN users u ON o.user_id = u.id
+		JOIN products p ON o.product_id = p.id
+		ORDER BY o.id DESC
+	`
+	rows, err := r.Db.QueryContext(ctx, query)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+
+	var orders []domain.OrderView
+	for rows.Next() {
+		var o domain.OrderView
+		if err := rows.Scan(&o.ID, &o.Username, &o.ProductName, &o.Price, &o.Status); err != nil {
+			return nil, err
+		}
+		orders = append(orders, o)
+	}
+	return orders, nil
+}
+
+func (r *Repo) CompleteOrder(ctx context.Context, orderID int) error {
+	_, err := r.Db.ExecContext(ctx, "UPDATE orders SET status = 'completed' WHERE id = $1", orderID)
+	return err
+}

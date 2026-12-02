@@ -44,5 +44,28 @@
     </tr>
     {{end}}
 </table>
+<h3>Поступившие заказы</h3>
+<table>
+    <tr><th>ID</th><th>Клиент</th><th>Напиток</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr>
+    {{range .Orders}}
+    <tr>
+        <td>{{.ID}}</td>
+        <td>{{.Username}}</td>
+        <td>{{.ProductName}}</td>
+        <td>{{.Price}} ₽</td>
+        <td>{{if eq .Status "completed"}}Выполнен{{else}}В работе{{end}}</td>
+        <td>
+            {{if ne .Status "completed"}}
+            <form method="POST" action="/admin/orders/complete" style="display:inline;">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button type="submit" class="add">Выполнить</button>
+            </form>
+            {{else}}
+            —
+            {{end}}
+        </td>
+    </tr>
+    {{end}}
+</table>
 </body>
 </html>
