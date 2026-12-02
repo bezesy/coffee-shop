@@ -8,8 +8,10 @@
         input, button { padding: 8px; margin: 4px 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        .del { background: #d9534f; color: white; border: none; cursor: pointer; }
-        .add { background: #5cb85c; color: white; border: none; cursor: pointer; }
+        .del { background: #d9534f; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .add { background: #5cb85c; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .edit { color: #0275d8; text-decoration: none; margin-right: 10px; font-weight: bold; }
+        .edit:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -33,7 +35,8 @@
         <td>{{.Description}}</td>
         <td>{{.Price}} ₽</td>
         <td>
-            <form method="POST" action="/admin/products/delete">
+            <a href="/admin/products/edit?id={{.ID}}" class="edit">Изменить</a>
+            <form method="POST" action="/admin/products/delete" style="display:inline;">
                 <input type="hidden" name="id" value="{{.ID}}">
                 <button type="submit" class="del">Удалить</button>
             </form>
