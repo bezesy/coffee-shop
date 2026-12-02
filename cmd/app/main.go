@@ -33,6 +33,7 @@ func main() {
 	mux.HandleFunc("/admin", sessions.RequireAdmin(h.AdminPage))
 	mux.HandleFunc("/admin/products/add", sessions.RequireAdmin(h.AddProduct))
 	mux.HandleFunc("/admin/products/delete", sessions.RequireAdmin(h.DeleteProduct))
+	mux.HandleFunc("/admin/products/edit", sessions.RequireAdmin(h.EditProduct))
 
 	log.Println("Сервер кофейни запущен: http://localhost:8080")
 	if err := http.ListenAndServe(":8080", mux); err != nil {
