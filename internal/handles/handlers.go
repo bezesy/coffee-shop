@@ -193,3 +193,42 @@ func (h *Handler) DeleteProduct(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Redirect(w, r, "/admin", http.StatusSeeOther)
 }
+
+func (h *Handler) EditProduct(w http.ResponseWriter, r *http.Request) {
+	idStr := r.URL.Query().Get("id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Некорректный ID товара", http.StatusBadRequest)
+		return
+	}
+
+	if r.Method == http.MethodGet {
+		product, err := h.Repo.GetProductByID(r.Context(), id)
+		if err != nil {
+			http.Error(w, "Товар не найден", http.StatusNotFound)
+			return
+		}
+		_ = h.Tmpl.ExecuteTemplate(w, "edit.html", product)
+		return
+	}
+
+	if r.Method == http.MethodPost {
+		price, err := strconv.ParseFloat(r.FormValue("price"), 64)
+		if err != nil {
+			http.Error(w, "Некорректная цена", http.StatusBadRequest)
+			return
+		}
+
+		err = h.Repo.UpdateProduct(r.Context(), domain.Product{
+			ID:          id,
+			Name:        r.FormValue("name"),
+			Description: r.FormValue("description"),
+			Price:       price,
+		})
+		if err != nil {
+			http.Error(w, "Ошибка обновления товара", http.StatusInternalServerError)
+			return
+		}
+		http.Redirect(w, r, "/admin", http.StatusSeeOther)
+	}
+}
