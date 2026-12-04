@@ -35,7 +35,7 @@ func main() {
 	mux.HandleFunc("/admin/products/delete", sessions.RequireAdmin(h.DeleteProduct))
 	mux.HandleFunc("/admin/products/edit", sessions.RequireAdmin(h.EditProduct))
 	mux.HandleFunc("/admin/orders/complete", sessions.RequireAdmin(h.CompleteOrder))
-
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	log.Println("Сервер кофейни запущен: http://localhost:8080")
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 		log.Fatalf("Ошибка запуска сервера: %v", err)

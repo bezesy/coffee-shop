@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Админ-панель — Milli Coffee</title>
+    <title>Админ-панель — Bezesy Coffee</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <div class="container">
     <nav class="navbar">
-        <a href="/menu" class="brand">Milli<span>админ-панель</span></a>
+        <a href="/menu" class="brand">Bezesy<span>админ-панель</span></a>
         <div class="nav-links">
             <a href="/menu">В МЕНЮ</a>
             <a href="/logout" class="btn" style="color: #fff; padding: 7px 16px; font-size: 12px;">ВЫЙТИ</a>
@@ -18,7 +18,7 @@
     <div class="section-card">
         <h2 class="section-heading">Управление меню</h2>
         <form method="POST" action="/admin/products/add" class="inline-form">
-            <input type="text" name="name" placeholder="Название (например, Капучино)" required>
+            <input type="text" name="name" placeholder="Название напитка" required>
             <input type="text" name="description" placeholder="Описание">
             <input type="number" step="0.01" name="price" placeholder="Цена" required style="max-width: 140px;">
             <button type="submit" class="btn">Добавить</button>
@@ -68,14 +68,14 @@
                 <td><strong>{{.ProductName}}</strong></td>
                 <td>{{.Price}} ₽</td>
                 <td>
-                    {{if eq .Status "completed"}}
-                    <span class="badge-done">Выполнен</span>
-                    {{else}}
+                    {{if eq .Status "pending"}}
                     <span class="badge-pending">В работе</span>
+                    {{else}}
+                    <span class="badge-done">Выполнен</span>
                     {{end}}
                 </td>
                 <td>
-                    {{if ne .Status "completed"}}
+                    {{if eq .Status "pending"}}
                     <form method="POST" action="/admin/orders/complete">
                         <input type="hidden" name="id" value="{{.ID}}">
                         <button type="submit" class="btn btn-success">Выполнить</button>
