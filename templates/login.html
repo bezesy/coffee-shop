@@ -2,22 +2,31 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Вход — Кофейня</title>
-    <style>
-        body { font-family: sans-serif; max-width: 400px; margin: 60px auto; padding: 20px; }
-        input, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
-        button { background: #6f4e37; color: white; border: none; cursor: pointer; }
-        .error { color: red; margin-bottom: 10px; }
-    </style>
+    <title>Вход — Milli Coffee</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<h2>Вход в кофейню</h2>
-{{if .Error}}<div class="error">{{.Error}}</div>{{end}}
-<form method="POST" action="/login">
-    <input type="text" name="username" placeholder="Логин" required>
-    <input type="password" name="password" placeholder="Пароль" required>
-    <button type="submit">Войти</button>
-</form>
-<p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+<div class="section-card auth-box">
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h2 style="font-size: 26px;">Milli Coffee</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Вход в кофейню</p>
+    </div>
+
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+
+    <form method="POST" action="/login">
+        <div class="form-group">
+            <input type="text" name="username" placeholder="Логин" required>
+        </div>
+        <div class="form-group">
+            <input type="password" name="password" placeholder="Пароль" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; padding: 12px;">ВОЙТИ</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted);">
+        Нет аккаунта? <a href="/register" style="color: var(--text-espresso); font-weight: 600;">Зарегистрироваться</a>
+    </p>
+</div>
 </body>
 </html>

@@ -2,72 +2,87 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Меню кофейни</title>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
-        .card { border: 1px solid #ddd; padding: 15px; margin: 12px 0; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
-        button { background: #6f4e37; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
-        .msg { background: #e6ffed; border: 1px solid #b7eb8f; padding: 10px; margin: 15px 0; }
-    </style>
-    <style> table { width: 100%; border-collapse: collapse; margin-top: 10px; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } </style>
+    <title>Меню — Milli Coffee</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header>
-    <h2>Меню кофейни</h2>
-    <div>
-        <span>Привет, <b>{{.User.Username}}</b> ({{.User.Role}})</span> |
-        {{if eq .User.Role "admin"}}<a href="/admin">Админ-панель</a> |{{end}}
-        <a href="/logout">Выйти</a>
+<div class="container">
+    <nav class="navbar">
+        <a href="/menu" class="brand">Milli<span>coffee shop</span></a>
+        <div class="nav-links">
+            <a href="#menu">МЕНЮ</a>
+            <a href="#orders">МОИ ЗАКАЗЫ</a>
+            {{if eq .User.Role "admin"}}<a href="/admin">АДМИН-ПАНЕЛЬ</a>{{end}}
+            <span style="color: var(--text-muted);">| {{.User.Username}}</span>
+            <a href="/logout" class="btn" style="color: #fff; padding: 7px 16px; font-size: 12px;">ВЫЙТИ</a>
+        </div>
+    </nav>
+
+    {{if .Message}}<div class="alert alert-success">{{.Message}}</div>{{end}}
+
+    <div class="section-card hero-banner">
+        <div>
+            <h1 class="hero-title">Milli<br>Coffee<br>SHOP</h1>
+            <p class="hero-sub">Используем только отборные колумбийские сорта и готовим с душой.</p>
+            <a href="#menu" class="btn btn-outline">СМОТРЕТЬ МЕНЮ</a>
+        </div>
+        <div style="font-size: 90px; line-height: 1; user-select: none;">☕</div>
     </div>
-</header>
 
-{{if .Message}}<div class="msg">{{.Message}}</div>{{end}}
-
-{{range .Products}}
-<div class="card">
-    <div>
-        <h3>{{.Name}} — {{.Price}} ₽</h3>
-        <p>{{.Description}}</p>
-    </div>
-    <form method="POST" action="/order">
-        <input type="hidden" name="product_id" value="{{.ID}}">
-        <button type="submit">Заказать</button>
-    </form>
-</div>
-{{else}}
-<p>В меню пока пусто. Зайдите под администратором и добавьте напитки.</p>
-{{end}}
-
-<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
-
-<h3>Мои заказы</h3>
-{{if .UserOrders}}
-<table>
-    <tr>
-        <th>№</th>
-        <th>Напиток</th>
-        <th>Цена</th>
-        <th>Статус</th>
-    </tr>
-    {{range .UserOrders}}
-    <tr>
-        <td>{{.ID}}</td>
-        <td>{{.ProductName}}</td>
-        <td>{{.Price}} ₽</td>
-        <td>
-            {{if eq .Status "pending"}}
-            <span style="color: orange; font-weight: bold;">В работе</span>
-            {{else}}
-            <span style="color: green; font-weight: bold;">Выполнен</span>
+    <div class="section-card" id="menu">
+        <h2 class="section-heading">Меню</h2>
+        {{if .Products}}
+        <div class="menu-grid">
+            {{range .Products}}
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <h3>{{.Name}}</h3>
+                    {{if .Description}}<p>{{.Description}}</p>{{end}}
+                </div>
+                <div class="menu-item-action">
+                    <span class="price">{{.Price}} ₽</span>
+                    <form method="POST" action="/order">
+                        <input type="hidden" name="product_id" value="{{.ID}}">
+                        <button type="submit" class="btn">Заказать</button>
+                    </form>
+                </div>
+            </div>
             {{end}}
-        </td>
-    </tr>
-    {{end}}
-</table>
-{{else}}
-<p>Вы еще ничего не заказывали.</p>
-{{end}}
+        </div>
+        {{else}}
+        <p style="text-align: center; color: var(--text-muted);">В меню пока пусто. Зайдите под администратором и добавьте напитки.</p>
+        {{end}}
+    </div>
 
+    <div class="section-card" id="orders">
+        <h2 class="section-heading">Мои заказы</h2>
+        {{if .UserOrders}}
+        <table>
+            <tr>
+                <th>№</th>
+                <th>Напиток</th>
+                <th>Цена</th>
+                <th>Статус</th>
+            </tr>
+            {{range .UserOrders}}
+            <tr>
+                <td>#{{.ID}}</td>
+                <td><strong>{{.ProductName}}</strong></td>
+                <td>{{.Price}} ₽</td>
+                <td>
+                    {{if eq .Status "pending"}}
+                    <span class="badge-pending">В работе</span>
+                    {{else}}
+                    <span class="badge-done">Выполнен</span>
+                    {{end}}
+                </td>
+            </tr>
+            {{end}}
+        </table>
+        {{else}}
+        <p style="text-align: center; color: var(--text-muted);">Вы еще ничего не заказывали.</p>
+        {{end}}
+    </div>
+</div>
 </body>
 </html>
