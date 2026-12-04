@@ -10,6 +10,7 @@
         button { background: #6f4e37; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
         .msg { background: #e6ffed; border: 1px solid #b7eb8f; padding: 10px; margin: 15px 0; }
     </style>
+    <style> table { width: 100%; border-collapse: collapse; margin-top: 10px; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } </style>
 </head>
 <body>
 <header>
@@ -37,5 +38,36 @@
 {{else}}
 <p>В меню пока пусто. Зайдите под администратором и добавьте напитки.</p>
 {{end}}
+
+<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
+
+<h3>Мои заказы</h3>
+{{if .UserOrders}}
+<table>
+    <tr>
+        <th>№</th>
+        <th>Напиток</th>
+        <th>Цена</th>
+        <th>Статус</th>
+    </tr>
+    {{range .UserOrders}}
+    <tr>
+        <td>{{.ID}}</td>
+        <td>{{.ProductName}}</td>
+        <td>{{.Price}} ₽</td>
+        <td>
+            {{if eq .Status "pending"}}
+            <span style="color: orange; font-weight: bold;">В работе</span>
+            {{else}}
+            <span style="color: green; font-weight: bold;">Выполнен</span>
+            {{end}}
+        </td>
+    </tr>
+    {{end}}
+</table>
+{{else}}
+<p>Вы еще ничего не заказывали.</p>
+{{end}}
+
 </body>
 </html>
