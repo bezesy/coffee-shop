@@ -28,3 +28,10 @@ type OrderView struct {
 	Price       float64 `json:"price"`
 	Status      string  `json:"status"`
 }
+
+type UserOrder struct {
+	ID          int     `json:"id"`
+	ProductName string  `json:"product_name"`
+	Price       float64 `json:"price"`
+	Status      string  `json:"status"`
+}
