@@ -111,15 +111,23 @@ func (h *Handler) MenuPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Получаем заказы пользователя
+	userOrders, err := h.Repo.GetOrdersByUserID(r.Context(), user.UserID)
+	if err != nil {
+		http.Error(w, "Ошибка загрузки заказов", http.StatusInternalServerError)
+		return
+	}
+
 	msg := ""
 	if r.URL.Query().Get("ordered") == "1" {
 		msg = "Заказ успешно оформлен!"
 	}
 
 	_ = h.Tmpl.ExecuteTemplate(w, "menu.html", map[string]any{
-		"User":     user,
-		"Products": products,
-		"Message":  msg,
+		"User":       user,
+		"Products":   products,
+		"UserOrders": userOrders,
+		"Message":    msg,
 	})
 }
 
