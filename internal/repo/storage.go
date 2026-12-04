@@ -107,3 +107,28 @@ func (r *Repo) CompleteOrder(ctx context.Context, orderID int) error {
 	_, err := r.Db.ExecContext(ctx, "UPDATE orders SET status = 'completed' WHERE id = $1", orderID)
 	return err
 }
+
+func (r *Repo) GetOrdersByUserID(ctx context.Context, userID int) ([]domain.UserOrder, error) {
+	query := `
+		SELECT o.id, p.name, p.price, o.status 
+		FROM orders o
+		JOIN products p ON o.product_id = p.id
+		WHERE o.user_id = $1
+		ORDER BY o.id DESC
+	`
+	rows, err := r.Db.QueryContext(ctx, query, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var orders []domain.UserOrder
+	for rows.Next() {
+		var o domain.UserOrder
+		if err := rows.Scan(&o.ID, &o.ProductName, &o.Price, &o.Status); err != nil {
+			return nil, err
+		}
+		orders = append(orders, o)
+	}
+	return orders, nil
+}
